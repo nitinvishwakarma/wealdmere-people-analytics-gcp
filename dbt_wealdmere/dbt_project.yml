@@ -1,0 +1,17 @@
+name: "wealdmere_analytics"
+version: "1.0.0"
+config-version: 2
+
+profile: "wealdmere_analytics"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  wealdmere_analytics:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

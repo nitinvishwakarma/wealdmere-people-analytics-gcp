@@ -1,0 +1,11 @@
+.venv/
+.terraform/
+*.tfstate*
+dbt_wealdmere/target/
+dbt_wealdmere/logs/
+dbt_wealdmere/dbt_packages/
+__pycache__/
+.pytest_cache/
+*service_account*.json
+.env
+datalake/

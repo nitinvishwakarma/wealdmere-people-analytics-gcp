@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: mart_reset_evaluation
+    description: "Pre-Reset vs Post-Reset annualised voluntary turnover by site_type."
+    columns:
+      - name: site_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Store", "Distribution Centre", "Contact Centre", "Head Office"]
+      - name: reset_period
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Pre-Reset", "Post-Reset"]
+      - name: annualised_vol_turnover_pct
+        tests:
+          - not_null

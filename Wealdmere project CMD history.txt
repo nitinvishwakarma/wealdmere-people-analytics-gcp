@@ -1,0 +1,1286 @@
+Welcome to the Google Cloud CLI! Run "gcloud -h" to get the list of available commands.
+---
+
+C:\Users\nikky\AppData\Local\Google\Cloud SDK># 1. Log in to the gcloud CLI itself
+'#' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\nikky\AppData\Local\Google\Cloud SDK>gcloud auth login
+Your browser has been opened to visit:
+
+    https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=32555940559.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8085%2F&scope=openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fappengine.admin+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fsqlservice.login+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcompute+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Faccounts.reauth&state=56DTUByHdHniIMuokukvWXvH03Sp9j&access_type=offline&code_challenge=2fRi5zo5qN4fLbk7RxxOa_HYT5ntQyijfSkSZZNu2ts&code_challenge_method=S256
+
+
+You are now logged in as [nikky048@gmail.com].
+Your current project is [None].  You can change this setting by running:
+  $ gcloud config set project PROJECT_ID
+
+C:\Users\nikky\AppData\Local\Google\Cloud SDK>gcloud config set project onyx-data-challenge
+[environment: untagged] Read more to tag: g.co/cloud/project-env-tag.
+Updated property [core/project].
+
+C:\Users\nikky\AppData\Local\Google\Cloud SDK>gcloud auth application-default login
+Your browser has been opened to visit:
+
+    https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=764086051850-6qr4p6gpi6hn506pt8ejuq83di341hur.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8085%2F&scope=openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fsqlservice.login&state=ioabIYQUyKdhG2c5sdYpiMc6BrRoK6&access_type=offline&code_challenge=ebqBFuETTrGivak6X9Xaya-hl0O565bREBtGBWstJp8&code_challenge_method=S256
+
+
+Credentials saved to file: [C:\Users\nikky\AppData\Roaming\gcloud\application_default_credentials.json]
+
+These credentials will be used by any library that requests Application Default Credentials (ADC).
+
+Quota project "onyx-data-challenge" was added to ADC which can be used by Google client libraries for billing and quota. Note that some services may still bill the project owning the resource.
+
+C:\Users\nikky\AppData\Local\Google\Cloud SDK>gcloud auth list
+  Credentialed Accounts
+ACTIVE  ACCOUNT
+*       nikky048@gmail.com
+
+To set the active account, run:
+    $ gcloud config set account `ACCOUNT`
+
+
+C:\Users\nikky\AppData\Local\Google\Cloud SDK>gcloud config get-value project
+onyx-data-challenge
+
+C:\Users\nikky\AppData\Local\Google\Cloud SDK>cd "c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics"
+
+c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>uv.venv --python 3.11
+'uv.venv' is not recognized as an internal or external command,
+operable program or batch file.
+
+c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>uv venv --python 3.11
+Using CPython 3.11.18
+Creating virtual environment at: .venv
+Activate with: .venv\Scripts\activate
+
+c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>.\.venv\Script\Active.ps1
+The system cannot find the path specified.
+
+c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>.venv\Scripts\activate
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>uv pip install google-cloud-storage google-cloud-bigquery polars pyarrow dbt-bigquery pytest ruff
+Resolved 113 packages in 3.69s
+      Built dbt-core-experimental-parser==2.0.15                                                                        Prepared 73 packages in 1m 14s
+Installed 113 packages in 9.09s
+ + agate==1.9.1
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + attrs==26.1.0
+ + babel==2.19.0
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + colorama==0.4.6
+ + cryptography==51.0.0
+ + daff==1.4.2
+ + db-dtypes==1.9.0
+ + dbt-adapters==1.25.0
+ + dbt-bigquery==1.12.5
+ + dbt-common==1.39.0
+ + dbt-core==1.12.8
+ + dbt-core-experimental-parser==2.0.15
+ + dbt-extractor==0.6.0
+ + dbt-protos==1.0.615
+ + deepdiff==8.6.2
+ + distro==1.9.0
+ + docstring-parser==0.18.0
+ + fastjsonschema==2.22.3
+ + google-api-core==2.45.0
+ + google-auth==2.63.2
+ + google-auth-oauthlib==1.5.0
+ + google-cloud-aiplatform==2.11.0
+ + google-cloud-bigquery==3.47.0
+ + google-cloud-core==2.8.0
+ + google-cloud-dataproc==5.32.0
+ + google-cloud-resource-manager==1.19.0
+ + google-cloud-storage==3.17.2
+ + google-crc32c==1.9.0
+ + google-genai==2.34.0
+ + google-resumable-media==2.11.0
+ + googleapis-common-protos==1.76.0
+ + grpc-google-iam-v1==0.14.6
+ + grpcio==1.86.0
+ + grpcio-status==1.86.0
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + idna==3.20
+ + importlib-metadata==10.2.0
+ + iniconfig==2.3.1
+ + isodate==0.7.2
+ + jinja2==3.1.6
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + jupyter-core==5.9.1
+ + lazy-importer==0.1.0
+ + leather==0.4.1
+ + markupsafe==3.0.4
+ + mashumaro==3.17
+ + metricflow==0.214.0
+ + more-itertools==10.8.0
+ + msgpack==1.2.4
+ + nbformat==5.11.1
+ + networkx==3.6.1
+ + numpy==2.4.6
+ + oauthlib==4.0.1
+ + opentelemetry-api==1.45.3
+ + orderly-set==5.5.0
+ + packaging==26.4
+ + pandas==3.1.2
+ + pandas-gbq==0.35.4
+ + parsedatetime==2.6
+ + pathspec==1.0.4
+ + platformdirs==4.14.9
+ + pluggy==1.7.0
+ + polars==2.2.0
+ + polars-runtime-32==2.2.0
+ + proto-plus==1.29.0
+ + protobuf==6.33.6
+ + psutil==7.2.2
+ + pyarrow==26.0.1
+ + pyasn1==0.6.5
+ + pyasn1-modules==0.4.2
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydata-google-auth==1.9.1
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + python-dateutil==2.9.0.post0
+ + python-dotenv==1.2.4
+ + python-slugify==9.2.0
+ + pytimeparse==1.1.10
+ + pytz==2026.6
+ + pyyaml==6.0.4
+ + rapidfuzz==3.14.7
+ + referencing==0.37.0
+ + requests==2.34.2
+ + requests-oauthlib==2.0.0
+ + rpds-py==2026.9.1
+ + ruff==0.17.6
+ + setuptools==84.2.1
+ + six==1.17.0
+ + sniffio==1.3.1
+ + snowplow-tracker==1.1.0
+ + sqlglot==30.37.0
+ + sqlparse==0.6.1
+ + tabulate==0.10.0
+ + tenacity==9.1.4
+ + text-unidecode==1.3
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + urllib3==2.8.0
+ + websockets==17.4
+ + zipp==4.1.2
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>mkdir infra, pipeline, quality, dbt_wealdmere, airflow, tests
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>git init
+Initialized empty Git repository in C:/Users/nikky/Downloads/Onyx Data Challenge/DataDNA-2026-12-Wealdmere-People-Analytics/.git/
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>dir /ad /b
+.git
+.venv
+airflow
+data
+dbt_wealdmere
+docs
+infra
+pipeline
+quality
+tests
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>notepad .gitignore
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>dir /ad /b
+.git
+.venv
+airflow
+data
+dbt_wealdmere
+docs
+infra
+pipeline
+quality
+tests
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>cd infra
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>noteped infra\variables.tf
+'noteped' is not recognized as an internal or external command,
+operable program or batch file.
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>notepad infra\variables.tf
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>notepat\variables.tf
+The system cannot find the path specified.
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>notepad variables.tf
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>notepat main.tf
+'notepat' is not recognized as an internal or external command,
+operable program or batch file.
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>notepad main.tf
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>terraform init
+Initializing the backend...
+Initializing provider plugins...
+- Finding hashicorp/google versions matching "~> 6.0"...
+- Installing hashicorp/google v6.50.0...
+- Installed hashicorp/google v6.50.0 (signed by HashiCorp)
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>terraform validate
+Success! The configuration is valid.
+
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>terraform plan
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # google_bigquery_dataset.gold will be created
+  + resource "google_bigquery_dataset" "gold" {
+      + creation_time              = (known after apply)
+      + dataset_id                 = "wealdmere_gold"
+      + default_collation          = (known after apply)
+      + delete_contents_on_destroy = false
+      + effective_labels           = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + etag                       = (known after apply)
+      + id                         = (known after apply)
+      + is_case_insensitive        = (known after apply)
+      + last_modified_time         = (known after apply)
+      + location                   = "europe-west2"
+      + max_time_travel_hours      = (known after apply)
+      + project                    = "onyx-data-challenge"
+      + self_link                  = (known after apply)
+      + storage_billing_model      = (known after apply)
+      + terraform_labels           = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + access (known after apply)
+    }
+
+  # google_bigquery_dataset.silver will be created
+  + resource "google_bigquery_dataset" "silver" {
+      + creation_time              = (known after apply)
+      + dataset_id                 = "wealdmere_silver"
+      + default_collation          = (known after apply)
+      + delete_contents_on_destroy = false
+      + effective_labels           = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + etag                       = (known after apply)
+      + id                         = (known after apply)
+      + is_case_insensitive        = (known after apply)
+      + last_modified_time         = (known after apply)
+      + location                   = "europe-west2"
+      + max_time_travel_hours      = (known after apply)
+      + project                    = "onyx-data-challenge"
+      + self_link                  = (known after apply)
+      + storage_billing_model      = (known after apply)
+      + terraform_labels           = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + access (known after apply)
+    }
+
+  # google_storage_bucket.datalake will be created
+  + resource "google_storage_bucket" "datalake" {
+      + effective_labels            = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + force_destroy               = true
+      + id                          = (known after apply)
+      + location                    = "EUROPE-WEST2"
+      + name                        = "wealdmere-datalake-onyx-2026"
+      + project                     = (known after apply)
+      + project_number              = (known after apply)
+      + public_access_prevention    = (known after apply)
+      + rpo                         = (known after apply)
+      + self_link                   = (known after apply)
+      + storage_class               = "STANDARD"
+      + terraform_labels            = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + time_created                = (known after apply)
+      + uniform_bucket_level_access = true
+      + updated                     = (known after apply)
+      + url                         = (known after apply)
+
+      + lifecycle_rule {
+          + action {
+              + storage_class = "NEARLINE"
+              + type          = "SetStorageClass"
+            }
+          + condition {
+              + age                    = 30
+              + matches_prefix         = [
+                  + "bronze/",
+                ]
+              + matches_storage_class  = []
+              + matches_suffix         = []
+              + with_state             = (known after apply)
+                # (3 unchanged attributes hidden)
+            }
+        }
+
+      + soft_delete_policy (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>terraform apply
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # google_bigquery_dataset.gold will be created
+  + resource "google_bigquery_dataset" "gold" {
+      + creation_time              = (known after apply)
+      + dataset_id                 = "wealdmere_gold"
+      + default_collation          = (known after apply)
+      + delete_contents_on_destroy = false
+      + effective_labels           = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + etag                       = (known after apply)
+      + id                         = (known after apply)
+      + is_case_insensitive        = (known after apply)
+      + last_modified_time         = (known after apply)
+      + location                   = "europe-west2"
+      + max_time_travel_hours      = (known after apply)
+      + project                    = "onyx-data-challenge"
+      + self_link                  = (known after apply)
+      + storage_billing_model      = (known after apply)
+      + terraform_labels           = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + access (known after apply)
+    }
+
+  # google_bigquery_dataset.silver will be created
+  + resource "google_bigquery_dataset" "silver" {
+      + creation_time              = (known after apply)
+      + dataset_id                 = "wealdmere_silver"
+      + default_collation          = (known after apply)
+      + delete_contents_on_destroy = false
+      + effective_labels           = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + etag                       = (known after apply)
+      + id                         = (known after apply)
+      + is_case_insensitive        = (known after apply)
+      + last_modified_time         = (known after apply)
+      + location                   = "europe-west2"
+      + max_time_travel_hours      = (known after apply)
+      + project                    = "onyx-data-challenge"
+      + self_link                  = (known after apply)
+      + storage_billing_model      = (known after apply)
+      + terraform_labels           = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + access (known after apply)
+    }
+
+  # google_storage_bucket.datalake will be created
+  + resource "google_storage_bucket" "datalake" {
+      + effective_labels            = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + force_destroy               = true
+      + id                          = (known after apply)
+      + location                    = "EUROPE-WEST2"
+      + name                        = "wealdmere-datalake-onyx-2026"
+      + project                     = (known after apply)
+      + project_number              = (known after apply)
+      + public_access_prevention    = (known after apply)
+      + rpo                         = (known after apply)
+      + self_link                   = (known after apply)
+      + storage_class               = "STANDARD"
+      + terraform_labels            = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + time_created                = (known after apply)
+      + uniform_bucket_level_access = true
+      + updated                     = (known after apply)
+      + url                         = (known after apply)
+
+      + lifecycle_rule {
+          + action {
+              + storage_class = "NEARLINE"
+              + type          = "SetStorageClass"
+            }
+          + condition {
+              + age                    = 30
+              + matches_prefix         = [
+                  + "bronze/",
+                ]
+              + matches_storage_class  = []
+              + matches_suffix         = []
+              + with_state             = (known after apply)
+                # (3 unchanged attributes hidden)
+            }
+        }
+
+      + soft_delete_policy (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+google_bigquery_dataset.gold: Creating...
+google_bigquery_dataset.silver: Creating...
+google_storage_bucket.datalake: Creating...
+google_bigquery_dataset.gold: Creation complete after 2s [id=projects/onyx-data-challenge/datasets/wealdmere_gold]
+google_bigquery_dataset.silver: Creation complete after 2s [id=projects/onyx-data-challenge/datasets/wealdmere_silver]
+╷
+│ Error: googleapi: Error 403: The billing account for the owning project is disabled in state absent, accountDisabled
+│
+│   with google_storage_bucket.datalake,
+│   on main.tf line 17, in resource "google_storage_bucket" "datalake":
+│   17: resource "google_storage_bucket" "datalake" {
+│
+╵
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>notepad pipeline\01_ingest_bronze.py
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>notepad pipeline\01_ingest_bronze.py
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>dir pipeline
+ Volume in drive C is Windows-SSD
+ Volume Serial Number is 1471-2ADA
+
+ Directory of c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra
+
+File Not Found
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>cd pipeline
+The system cannot find the path specified.
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\infra>cd..
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>notepad pipeline\01_ingest_bronze.py
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>python pipeline\01_ingest_bronze.py
+[OK]   dim_date.csv -> datalake\bronze\ingest_date=2026-12-03\dim_date.csv (1,004 rows)
+[OK]   dim_employee.csv -> datalake\bronze\ingest_date=2026-12-03\dim_employee.csv (5,492 rows)
+[OK]   dim_grade.csv -> datalake\bronze\ingest_date=2026-12-03\dim_grade.csv (8 rows)
+[OK]   dim_job.csv -> datalake\bronze\ingest_date=2026-12-03\dim_job.csv (57 rows)
+[OK]   dim_location.csv -> datalake\bronze\ingest_date=2026-12-03\dim_location.csv (64 rows)
+[OK]   fact_absence.csv -> datalake\bronze\ingest_date=2026-12-03\fact_absence.csv (7,260 rows)
+[OK]   fact_engagement_survey.csv -> datalake\bronze\ingest_date=2026-12-03\fact_engagement_survey.csv (4,948 rows)
+[OK]   fact_headcount_monthly.csv -> datalake\bronze\ingest_date=2026-12-03\fact_headcount_monthly.csv (94,223 rows)
+[OK]   fact_recruitment.csv -> datalake\bronze\ingest_date=2026-12-03\fact_recruitment.csv (2,921 rows)
+
+Manifest saved: datalake\bronze\ingest_date=2026-12-03\_manifest.json
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>python pipeline\01_ingest_bronze.py
+[SKIP] dim_date.csv unchanged (idempotent).
+[SKIP] dim_employee.csv unchanged (idempotent).
+[SKIP] dim_grade.csv unchanged (idempotent).
+[SKIP] dim_job.csv unchanged (idempotent).
+[SKIP] dim_location.csv unchanged (idempotent).
+[SKIP] fact_absence.csv unchanged (idempotent).
+[SKIP] fact_engagement_survey.csv unchanged (idempotent).
+[SKIP] fact_headcount_monthly.csv unchanged (idempotent).
+[SKIP] fact_recruitment.csv unchanged (idempotent).
+
+Manifest saved: datalake\bronze\ingest_date=2026-12-03\_manifest.json
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>notepad pipeline\02_transform_silver.py
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>python pipeline\02_transform_silver.py
+Reading from latest Bronze partition: datalake\bronze\ingest_date=2026-12-03
+
+[SILVER] dim_date                  |  1,004 rows |    95.3 KB CSV ->   15.1 KB Parquet
+[SILVER] dim_employee              |  5,492 rows |   588.7 KB CSV ->   77.7 KB Parquet
+[SILVER] dim_grade                 |      8 rows |     0.8 KB CSV ->    4.8 KB Parquet
+[SILVER] dim_job                   |     57 rows |     2.6 KB CSV ->    3.2 KB Parquet
+[SILVER] dim_location              |     64 rows |     4.1 KB CSV ->    5.1 KB Parquet
+[SILVER] fact_absence              |  7,260 rows |   510.6 KB CSV ->  106.6 KB Parquet
+[SILVER] fact_engagement_survey    |  4,948 rows |   338.5 KB CSV ->   38.7 KB Parquet
+[SILVER] fact_headcount_monthly    | 94,223 rows |  8059.9 KB CSV -> 1513.0 KB Parquet
+[SILVER] fact_recruitment          |  2,921 rows |   207.2 KB CSV ->   59.7 KB Parquet
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>notepad quality\dq_checks.py
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>python quality\dq_checks.py
+[PASS] PK & non-empty: dim_date (1,004 rows, PK=date_id)
+[PASS] PK & non-empty: dim_location (64 rows, PK=location_id)
+[PASS] PK & non-empty: dim_grade (8 rows, PK=grade_id)
+[PASS] PK & non-empty: dim_job (57 rows, PK=job_id)
+[PASS] PK & non-empty: dim_employee (5,492 rows, PK=employee_id)
+[PASS] PK & non-empty: fact_headcount_monthly (94,223 rows, PK=snapshot_id)
+[PASS] PK & non-empty: fact_recruitment (2,921 rows, PK=requisition_id)
+[PASS] PK & non-empty: fact_absence (7,260 rows, PK=absence_id)
+[PASS] PK & non-empty: fact_engagement_survey (4,948 rows, PK=response_id)
+[PASS] FK: fact_headcount_monthly.employee_id -> dim_employee.employee_id
+[PASS] FK: fact_headcount_monthly.location_id -> dim_location.location_id
+[PASS] FK: fact_headcount_monthly.job_id -> dim_job.job_id
+[PASS] FK: fact_absence.employee_id -> dim_employee.employee_id
+[PASS] FK: fact_recruitment.location_id -> dim_location.location_id
+[PASS] FK: fact_engagement_survey.location_id -> dim_location.location_id
+[PASS] FK: dim_job.grade_id -> dim_grade.grade_id
+[PASS] Domain: enps_score in [0, 10]
+[PASS] Domain: reset_period values valid ['Post-Reset', 'Pre-Reset', 'Transition']
+
+ALL DATA QUALITY CHECKS PASSED!
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>notepad pipeline\03_load_bq.py
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>python pipeline\03_load_bq.py
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_date           |  1,004 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_employee       |  5,492 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_grade          |      8 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_job            |     57 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_location       |     64 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.fact_absence       |      0 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.fact_engagement_survey |  4,948 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.fact_headcount_monthly |      0 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.fact_recruitment   |      0 rows
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>python -c "from google.cloud import bigquery; c=bigquery.Client(project='onyx-data-challenge'); [print(t, list(c.query(f'SELECT COUNT(*) n FROM wealdmere_silver.{t}'))[0].n) for t in ['fact_headcount_monthly','fact_absence','fact_recruitment']]"
+fact_headcount_monthly 0
+fact_absence 0
+fact_recruitment 0
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>notepad pipeline\03_load_bq.py
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>python pipeline\03_load_bq.py
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_date           |  1,004 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_employee       |  5,492 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_grade          |      8 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_job            |     57 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_location       |     64 rows
+Traceback (most recent call last):
+  File "c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\google\cloud\bigquery\client.py", line 2815, in load_table_from_file
+    response = self._do_resumable_upload(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\google\cloud\bigquery\client.py", line 3236, in _do_resumable_upload
+    upload, transport = self._initiate_resumable_upload(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\google\cloud\bigquery\client.py", line 3305, in _initiate_resumable_upload
+    upload.initiate(
+  File "c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\google\resumable_media\requests\upload.py", line 419, in initiate
+    return _request_helpers.wait_and_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\google\resumable_media\requests\_request_helpers.py", line 154, in wait_and_retry
+    response = func()
+               ^^^^^^
+  File "c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\google\resumable_media\requests\upload.py", line 415, in retriable_request
+    self._process_initiate_response(result)
+  File "c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\google\resumable_media\_upload.py", line 514, in _process_initiate_response
+    _helpers.require_status_code(
+  File "c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\google\resumable_media\_helpers.py", line 103, in require_status_code
+    raise common.InvalidResponse(
+google.resumable_media.common.InvalidResponse: ('Request failed with status code', 400, 'Expected one of', <HTTPStatus.OK: 200>, <HTTPStatus.CREATED: 201>)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\pipeline\03_load_bq.py", line 42, in <module>
+    load_silver_to_bigquery()
+  File "c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\pipeline\03_load_bq.py", line 34, in load_silver_to_bigquery
+    load_job = client.load_table_from_file(f, table_id, job_config=job_config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\google\cloud\bigquery\client.py", line 2823, in load_table_from_file
+    raise exceptions.from_http_response(exc.response)
+google.api_core.exceptions.BadRequest: 400 POST https://bigquery.googleapis.com/upload/bigquery/v2/projects/onyx-data-challenge/jobs?uploadType=resumable: Incompatible table partitioning specification. Expects partitioning specification interval(type:month,field:start_date) clustering(location_id,shift), but input partitioning specification is  clustering(location_id,shift)
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>python -c "from google.cloud import bigquery; c=bigquery.Client(project='onyx-data-challenge'); [c.delete_table(f'wealdmere_silver.{t}', not_found_ok=True) for t in ['fact_headcount_monthly','fact_absence','fact_recruitment']]; print('Dropped 3 empty tables')"
+Dropped 3 empty tables
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>python pipeline\03_load_bq.py
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_date           |  1,004 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_employee       |  5,492 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_grade          |      8 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_job            |     57 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_location       |     64 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.fact_absence       |  7,260 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.fact_engagement_survey |  4,948 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.fact_headcount_monthly | 94,223 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.fact_recruitment   |  2,921 rows
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>mkdir "%USERPROFILE%\.dbt" 2>nul
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>notepad "%USERPROFILE%\.dbt\profiles.yml"
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>notepad dbt_wealdmere\dbt_project.yml
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>cd dbt_wealdmere
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>cd dbt_wealdmere
+The system cannot find the path specified.
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>dbt debug
+16:01:49  Running with dbt=1.12.8
+16:01:50  dbt version: 1.12.8
+16:01:50  python version: 3.11.18
+16:01:50  python path: C:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Scripts\python.exe
+16:01:50  os info: Windows-10-10.0.26200-SP0
+16:01:56  Using profiles dir at C:\Users\nikky\.dbt
+16:01:56  Using profiles.yml file at C:\Users\nikky\.dbt\profiles.yml
+16:01:56  Using dbt_project.yml file at c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere\dbt_project.yml
+16:01:56  adapter type: bigquery
+16:01:56  adapter version: 1.12.5
+16:01:56  Configuration:
+16:01:56    profiles.yml file [OK found and valid]
+16:01:56    dbt_project.yml file [OK found and valid]
+16:01:56  Required dependencies:
+16:01:56   - git [OK found]
+
+16:01:56  Connection:
+16:01:56    method: oauth
+16:01:56    database: onyx-data-challenge
+16:01:56    execution_project: onyx-data-challenge
+16:01:56    schema: wealdmere_gold
+16:01:56    location: europe-west2
+16:01:56    priority: None
+16:01:56    maximum_bytes_billed: None
+16:01:56    reservation: None
+16:01:56    impersonate_service_account: None
+16:01:56    job_retry_deadline_seconds: None
+16:01:56    job_retries: 1
+16:01:56    job_creation_timeout_seconds: None
+16:01:56    job_execution_timeout_seconds: 300
+16:01:56    job_link_info_level_log: False
+16:01:56    timeout_seconds: 300
+16:01:56    client_id: None
+16:01:56    token_uri: None
+16:01:56    compute_region: None
+16:01:56    dataproc_cluster_name: None
+16:01:56    gcs_bucket: None
+16:01:56    dataproc_batch: None
+16:01:56  Registered adapter: bigquery=1.12.5
+16:02:07    Connection test: [OK connection ok]
+
+16:02:07  All checks passed!
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>mkdir models\staging models\intermediate models\marts tests
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\staging\sources.yml
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>dbt ls
+17:24:20  Running with dbt=1.12.8
+17:24:25  Registered adapter: bigquery=1.12.5
+17:24:27  Unable to do partial parsing because saved manifest not found. Starting full parse.
+17:24:30  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.wealdmere_analytics.intermediate
+- models.wealdmere_analytics.staging
+- models.wealdmere_analytics.marts
+17:24:31  Found 9 sources, 564 macros
+source:wealdmere_analytics.wealdmere_silver.dim_date
+source:wealdmere_analytics.wealdmere_silver.dim_employee
+source:wealdmere_analytics.wealdmere_silver.dim_grade
+source:wealdmere_analytics.wealdmere_silver.dim_job
+source:wealdmere_analytics.wealdmere_silver.dim_location
+source:wealdmere_analytics.wealdmere_silver.fact_absence
+source:wealdmere_analytics.wealdmere_silver.fact_engagement_survey
+source:wealdmere_analytics.wealdmere_silver.fact_headcount_monthly
+source:wealdmere_analytics.wealdmere_silver.fact_recruitment
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\staging\stg_dim_employee.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\staging\stg_fact_headcount_monthly.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>dbt run
+17:27:22  Running with dbt=1.12.8
+17:27:26  Registered adapter: bigquery=1.12.5
+17:27:28  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 2 unused configuration paths:
+- models.wealdmere_analytics.intermediate
+- models.wealdmere_analytics.marts
+17:27:29  Found 2 models, 9 sources, 564 macros
+17:27:29
+17:27:29  Concurrency: 4 threads (target='dev')
+17:27:29
+17:27:36  1 of 2 START sql view model wealdmere_gold.stg_dim_employee .................... [RUN]
+17:27:36  2 of 2 START sql view model wealdmere_gold.stg_fact_headcount_monthly .......... [RUN]
+17:27:39  1 of 2 OK created sql view model wealdmere_gold.stg_dim_employee ............... [CREATE VIEW (0 processed) in 2.91s]
+17:27:39  2 of 2 OK created sql view model wealdmere_gold.stg_fact_headcount_monthly ..... [CREATE VIEW (0 processed) in 2.91s]
+17:27:39
+17:27:39  Finished running 2 view models in 0 hours 0 minutes and 10.05 seconds (10.05s).
+17:27:39
+17:27:39  Completed successfully
+17:27:39
+17:27:39  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\staging\stg_dim_date.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\staging\stg_dim_location.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\staging\stg_dim_job.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>dbt run
+17:32:33  Running with dbt=1.12.8
+17:32:36  Registered adapter: bigquery=1.12.5
+17:32:39  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 2 unused configuration paths:
+- models.wealdmere_analytics.marts
+- models.wealdmere_analytics.intermediate
+17:32:39  Found 5 models, 9 sources, 564 macros
+17:32:39
+17:32:39  Concurrency: 4 threads (target='dev')
+17:32:39
+17:32:45  1 of 5 START sql view model wealdmere_gold.stg_dim_date ........................ [RUN]
+17:32:45  2 of 5 START sql view model wealdmere_gold.stg_dim_employee .................... [RUN]
+17:32:45  3 of 5 START sql view model wealdmere_gold.stg_dim_job ......................... [RUN]
+17:32:45  4 of 5 START sql view model wealdmere_gold.stg_dim_location .................... [RUN]
+17:32:48  1 of 5 OK created sql view model wealdmere_gold.stg_dim_date ................... [CREATE VIEW (0 processed) in 2.87s]
+17:32:48  3 of 5 OK created sql view model wealdmere_gold.stg_dim_job .................... [CREATE VIEW (0 processed) in 2.87s]
+17:32:48  4 of 5 OK created sql view model wealdmere_gold.stg_dim_location ............... [CREATE VIEW (0 processed) in 2.87s]
+17:32:48  2 of 5 OK created sql view model wealdmere_gold.stg_dim_employee ............... [CREATE VIEW (0 processed) in 2.88s]
+17:32:48  5 of 5 START sql view model wealdmere_gold.stg_fact_headcount_monthly .......... [RUN]
+17:32:50  5 of 5 OK created sql view model wealdmere_gold.stg_fact_headcount_monthly ..... [CREATE VIEW (0 processed) in 2.20s]
+17:32:50
+17:32:50  Finished running 5 view models in 0 hours 0 minutes and 10.75 seconds (10.75s).
+17:32:50
+17:32:50  Completed successfully
+17:32:50
+17:32:50  Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=5
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>models\intermediate\int_headcount_enriched.sql:
+The filename, directory name, or volume label syntax is incorrect.
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\intermediate\int_headcount_enriched.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>bdt run
+'bdt' is not recognized as an internal or external command,
+operable program or batch file.
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>dbt run
+17:35:09  Running with dbt=1.12.8
+17:35:12  Registered adapter: bigquery=1.12.5
+17:35:15  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.wealdmere_analytics.marts
+17:35:15  Found 6 models, 9 sources, 564 macros
+17:35:15
+17:35:15  Concurrency: 4 threads (target='dev')
+17:35:15
+17:35:21  2 of 6 START sql view model wealdmere_gold.stg_dim_employee .................... [RUN]
+17:35:21  3 of 6 START sql view model wealdmere_gold.stg_dim_job ......................... [RUN]
+17:35:21  1 of 6 START sql view model wealdmere_gold.stg_dim_date ........................ [RUN]
+17:35:21  4 of 6 START sql view model wealdmere_gold.stg_dim_location .................... [RUN]
+17:35:24  4 of 6 OK created sql view model wealdmere_gold.stg_dim_location ............... [CREATE VIEW (0 processed) in 2.84s]
+17:35:24  2 of 6 OK created sql view model wealdmere_gold.stg_dim_employee ............... [CREATE VIEW (0 processed) in 2.85s]
+17:35:24  1 of 6 OK created sql view model wealdmere_gold.stg_dim_date ................... [CREATE VIEW (0 processed) in 2.85s]
+17:35:24  3 of 6 OK created sql view model wealdmere_gold.stg_dim_job .................... [CREATE VIEW (0 processed) in 2.85s]
+17:35:24  5 of 6 START sql view model wealdmere_gold.stg_fact_headcount_monthly .......... [RUN]
+17:35:26  5 of 6 OK created sql view model wealdmere_gold.stg_fact_headcount_monthly ..... [CREATE VIEW (0 processed) in 1.99s]
+17:35:26  6 of 6 START sql view model wealdmere_gold.int_headcount_enriched .............. [RUN]
+17:35:28  6 of 6 OK created sql view model wealdmere_gold.int_headcount_enriched ......... [CREATE VIEW (0 processed) in 2.44s]
+17:35:28
+17:35:28  Finished running 6 view models in 0 hours 0 minutes and 13.04 seconds (13.04s).
+17:35:29
+17:35:29  Completed successfully
+17:35:29
+17:35:29  Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\marts\mart_reset_evaluation.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>dbt run
+17:37:16  Running with dbt=1.12.8
+17:37:19  Registered adapter: bigquery=1.12.5
+17:37:22  Found 7 models, 9 sources, 564 macros
+17:37:22
+17:37:22  Concurrency: 4 threads (target='dev')
+17:37:22
+17:37:28  1 of 7 START sql view model wealdmere_gold.stg_dim_date ........................ [RUN]
+17:37:28  2 of 7 START sql view model wealdmere_gold.stg_dim_employee .................... [RUN]
+17:37:28  3 of 7 START sql view model wealdmere_gold.stg_dim_job ......................... [RUN]
+17:37:28  4 of 7 START sql view model wealdmere_gold.stg_dim_location .................... [RUN]
+17:37:31  2 of 7 OK created sql view model wealdmere_gold.stg_dim_employee ............... [CREATE VIEW (0 processed) in 2.62s]
+17:37:31  1 of 7 OK created sql view model wealdmere_gold.stg_dim_date ................... [CREATE VIEW (0 processed) in 2.63s]
+17:37:31  3 of 7 OK created sql view model wealdmere_gold.stg_dim_job .................... [CREATE VIEW (0 processed) in 2.64s]
+17:37:31  4 of 7 OK created sql view model wealdmere_gold.stg_dim_location ............... [CREATE VIEW (0 processed) in 2.64s]
+17:37:31  5 of 7 START sql view model wealdmere_gold.stg_fact_headcount_monthly .......... [RUN]
+17:37:33  5 of 7 OK created sql view model wealdmere_gold.stg_fact_headcount_monthly ..... [CREATE VIEW (0 processed) in 2.20s]
+17:37:33  6 of 7 START sql view model wealdmere_gold.int_headcount_enriched .............. [RUN]
+17:37:36  6 of 7 OK created sql view model wealdmere_gold.int_headcount_enriched ......... [CREATE VIEW (0 processed) in 2.34s]
+17:37:36  7 of 7 START sql table model wealdmere_gold.mart_reset_evaluation .............. [RUN]
+17:37:39  7 of 7 OK created sql table model wealdmere_gold.mart_reset_evaluation ......... [CREATE TABLE (8.0 rows, 3.1 MiB processed) in 3.66s]
+17:37:39
+17:37:39  Finished running 1 table model, 6 view models in 0 hours 0 minutes and 16.95 seconds (16.95s).
+17:37:39
+17:37:39  Completed successfully
+17:37:39
+17:37:39  Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=7
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>python -c "from google.cloud import bigquery; c=bigquery.Client(project='onyx-data-challenge'); [print(dict(r)) for r in c.query('SELECT site_type, reset_period, avg_monthly_headcount, voluntary_leavers, annualised_vol_turnover_pct FROM wealdmere_gold.mart_reset_evaluation ORDER BY site_type, reset_period DESC')]"
+{'site_type': 'Contact Centre', 'reset_period': 'Pre-Reset', 'avg_monthly_headcount': 207.3, 'voluntary_leavers': 98, 'annualised_vol_turnover_pct': 37.81}
+{'site_type': 'Contact Centre', 'reset_period': 'Post-Reset', 'avg_monthly_headcount': 209.5, 'voluntary_leavers': 88, 'annualised_vol_turnover_pct': 33.6}
+{'site_type': 'Distribution Centre', 'reset_period': 'Pre-Reset', 'avg_monthly_headcount': 545.5, 'voluntary_leavers': 159, 'annualised_vol_turnover_pct': 23.32}
+{'site_type': 'Distribution Centre', 'reset_period': 'Post-Reset', 'avg_monthly_headcount': 545.5, 'voluntary_leavers': 156, 'annualised_vol_turnover_pct': 22.88}
+{'site_type': 'Head Office', 'reset_period': 'Pre-Reset', 'avg_monthly_headcount': 235.4, 'voluntary_leavers': 39, 'annualised_vol_turnover_pct': 13.25}
+{'site_type': 'Head Office', 'reset_period': 'Post-Reset', 'avg_monthly_headcount': 235.2, 'voluntary_leavers': 30, 'annualised_vol_turnover_pct': 10.2}
+{'site_type': 'Store', 'reset_period': 'Pre-Reset', 'avg_monthly_headcount': 1766.2, 'voluntary_leavers': 923, 'annualised_vol_turnover_pct': 41.81}
+{'site_type': 'Store', 'reset_period': 'Post-Reset', 'avg_monthly_headcount': 1804.5, 'voluntary_leavers': 551, 'annualised_vol_turnover_pct': 24.43}
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\marts\schema.yml
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>dbt test
+17:39:19  Running with dbt=1.12.8
+17:39:22  Registered adapter: bigquery=1.12.5
+17:39:24  [WARNING][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `accepted_values` defined on
+'mart_reset_evaluation' in package 'wealdmere_analytics'
+(models\marts\schema.yml). Arguments to generic tests should be nested under the
+`arguments` property.
+17:39:25  Found 7 models, 5 data tests, 9 sources, 564 macros
+17:39:25
+17:39:25  Concurrency: 4 threads (target='dev')
+17:39:25
+17:39:30  1 of 5 START test accepted_values_mart_reset_evaluation_reset_period__Pre_Reset__Post_Reset  [RUN]
+17:39:30  2 of 5 START test accepted_values_mart_reset_evaluation_site_type__Store__Distribution_Centre__Contact_Centre__Head_Office  [RUN]
+17:39:30  3 of 5 START test not_null_mart_reset_evaluation_annualised_vol_turnover_pct ... [RUN]
+17:39:30  4 of 5 START test not_null_mart_reset_evaluation_reset_period .................. [RUN]
+17:39:34  3 of 5 PASS not_null_mart_reset_evaluation_annualised_vol_turnover_pct ......... [PASS in 3.46s]
+17:39:34  1 of 5 PASS accepted_values_mart_reset_evaluation_reset_period__Pre_Reset__Post_Reset  [PASS in 3.47s]
+17:39:34  4 of 5 PASS not_null_mart_reset_evaluation_reset_period ........................ [PASS in 3.47s]
+17:39:34  5 of 5 START test not_null_mart_reset_evaluation_site_type ..................... [RUN]
+17:39:34  2 of 5 PASS accepted_values_mart_reset_evaluation_site_type__Store__Distribution_Centre__Contact_Centre__Head_Office  [PASS in 3.55s]
+17:39:36  5 of 5 PASS not_null_mart_reset_evaluation_site_type ........................... [PASS in 2.93s]
+17:39:36
+17:39:36  Finished running 5 data tests in 0 hours 0 minutes and 11.40 seconds (11.40s).
+17:39:37
+17:39:37  Completed successfully
+17:39:37
+17:39:37  Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=5
+17:39:37  [WARNING][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 2 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\staging\stg_dim_grade.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\staging\stg_fact_recruitment.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\staging\stg_fact_absence.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\staging\stg_fact_engagement_survey.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>bdt run
+'bdt' is not recognized as an internal or external command,
+operable program or batch file.
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>dbt run
+17:42:25  Running with dbt=1.12.8
+17:42:29  Registered adapter: bigquery=1.12.5
+17:42:31  Found 11 models, 5 data tests, 9 sources, 564 macros
+17:42:31
+17:42:31  Concurrency: 4 threads (target='dev')
+17:42:31
+17:42:37  1 of 11 START sql view model wealdmere_gold.stg_dim_date ....................... [RUN]
+17:42:37  2 of 11 START sql view model wealdmere_gold.stg_dim_employee ................... [RUN]
+17:42:37  3 of 11 START sql view model wealdmere_gold.stg_dim_grade ...................... [RUN]
+17:42:37  4 of 11 START sql view model wealdmere_gold.stg_dim_job ........................ [RUN]
+17:42:40  4 of 11 OK created sql view model wealdmere_gold.stg_dim_job ................... [CREATE VIEW (0 processed) in 2.63s]
+17:42:40  1 of 11 OK created sql view model wealdmere_gold.stg_dim_date .................. [CREATE VIEW (0 processed) in 2.65s]
+17:42:40  3 of 11 OK created sql view model wealdmere_gold.stg_dim_grade ................. [CREATE VIEW (0 processed) in 2.64s]
+17:42:40  2 of 11 OK created sql view model wealdmere_gold.stg_dim_employee .............. [CREATE VIEW (0 processed) in 2.65s]
+17:42:40  5 of 11 START sql view model wealdmere_gold.stg_dim_location ................... [RUN]
+17:42:40  6 of 11 START sql view model wealdmere_gold.stg_fact_absence ................... [RUN]
+17:42:40  7 of 11 START sql view model wealdmere_gold.stg_fact_engagement_survey ......... [RUN]
+17:42:40  8 of 11 START sql view model wealdmere_gold.stg_fact_headcount_monthly ......... [RUN]
+17:42:42  6 of 11 OK created sql view model wealdmere_gold.stg_fact_absence .............. [CREATE VIEW (0 processed) in 2.05s]
+17:42:42  7 of 11 OK created sql view model wealdmere_gold.stg_fact_engagement_survey .... [CREATE VIEW (0 processed) in 2.05s]
+17:42:42  9 of 11 START sql view model wealdmere_gold.stg_fact_recruitment ............... [RUN]
+17:42:42  5 of 11 OK created sql view model wealdmere_gold.stg_dim_location .............. [CREATE VIEW (0 processed) in 2.12s]
+17:42:42  8 of 11 OK created sql view model wealdmere_gold.stg_fact_headcount_monthly .... [CREATE VIEW (0 processed) in 2.25s]
+17:42:42  10 of 11 START sql view model wealdmere_gold.int_headcount_enriched ............ [RUN]
+17:42:44  9 of 11 OK created sql view model wealdmere_gold.stg_fact_recruitment .......... [CREATE VIEW (0 processed) in 2.12s]
+17:42:44  10 of 11 OK created sql view model wealdmere_gold.int_headcount_enriched ....... [CREATE VIEW (0 processed) in 2.34s]
+17:42:44  11 of 11 START sql table model wealdmere_gold.mart_reset_evaluation ............ [RUN]
+17:42:49  11 of 11 OK created sql table model wealdmere_gold.mart_reset_evaluation ....... [CREATE TABLE (8.0 rows, 3.1 MiB processed) in 5.08s]
+17:42:50
+17:42:50  Finished running 1 table model, 10 view models in 0 hours 0 minutes and 18.12 seconds (18.12s).
+17:42:50
+17:42:50  Completed successfully
+17:42:50
+17:42:50  Done. PASS=11 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=11
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\marts\mart_early_attrition.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\marts\mart_recruitment_funnel.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>dbt run
+17:44:21  Running with dbt=1.12.8
+17:44:25  Registered adapter: bigquery=1.12.5
+17:44:27  Found 13 models, 5 data tests, 9 sources, 564 macros
+17:44:27
+17:44:27  Concurrency: 4 threads (target='dev')
+17:44:27
+17:44:33  1 of 13 START sql view model wealdmere_gold.stg_dim_date ....................... [RUN]
+17:44:33  2 of 13 START sql view model wealdmere_gold.stg_dim_employee ................... [RUN]
+17:44:33  3 of 13 START sql view model wealdmere_gold.stg_dim_grade ...................... [RUN]
+17:44:33  4 of 13 START sql view model wealdmere_gold.stg_dim_job ........................ [RUN]
+17:44:36  1 of 13 OK created sql view model wealdmere_gold.stg_dim_date .................. [CREATE VIEW (0 processed) in 2.57s]
+17:44:36  4 of 13 OK created sql view model wealdmere_gold.stg_dim_job ................... [CREATE VIEW (0 processed) in 2.57s]
+17:44:36  3 of 13 OK created sql view model wealdmere_gold.stg_dim_grade ................. [CREATE VIEW (0 processed) in 2.58s]
+17:44:36  2 of 13 OK created sql view model wealdmere_gold.stg_dim_employee .............. [CREATE VIEW (0 processed) in 2.58s]
+17:44:36  5 of 13 START sql view model wealdmere_gold.stg_dim_location ................... [RUN]
+17:44:36  6 of 13 START sql view model wealdmere_gold.stg_fact_absence ................... [RUN]
+17:44:36  7 of 13 START sql view model wealdmere_gold.stg_fact_engagement_survey ......... [RUN]
+17:44:36  8 of 13 START sql view model wealdmere_gold.stg_fact_headcount_monthly ......... [RUN]
+17:44:38  7 of 13 OK created sql view model wealdmere_gold.stg_fact_engagement_survey .... [CREATE VIEW (0 processed) in 2.17s]
+17:44:38  6 of 13 OK created sql view model wealdmere_gold.stg_fact_absence .............. [CREATE VIEW (0 processed) in 2.19s]
+17:44:38  5 of 13 OK created sql view model wealdmere_gold.stg_dim_location .............. [CREATE VIEW (0 processed) in 2.20s]
+17:44:38  8 of 13 OK created sql view model wealdmere_gold.stg_fact_headcount_monthly .... [CREATE VIEW (0 processed) in 2.22s]
+17:44:38  9 of 13 START sql view model wealdmere_gold.stg_fact_recruitment ............... [RUN]
+17:44:38  10 of 13 START sql table model wealdmere_gold.mart_early_attrition ............. [RUN]
+17:44:38  11 of 13 START sql view model wealdmere_gold.int_headcount_enriched ............ [RUN]
+17:44:40  9 of 13 OK created sql view model wealdmere_gold.stg_fact_recruitment .......... [CREATE VIEW (0 processed) in 2.16s]
+17:44:40  12 of 13 START sql table model wealdmere_gold.mart_recruitment_funnel .......... [RUN]
+17:44:41  11 of 13 OK created sql view model wealdmere_gold.int_headcount_enriched ....... [CREATE VIEW (0 processed) in 2.37s]
+17:44:41  13 of 13 START sql table model wealdmere_gold.mart_reset_evaluation ............ [RUN]
+17:44:42  10 of 13 OK created sql table model wealdmere_gold.mart_early_attrition ........ [CREATE TABLE (5.0 rows, 175.7 KiB processed) in 4.20s]
+17:44:44  12 of 13 OK created sql table model wealdmere_gold.mart_recruitment_funnel ..... [CREATE TABLE (29.0 rows, 180.6 KiB processed) in 3.96s]
+17:44:45  13 of 13 OK created sql table model wealdmere_gold.mart_reset_evaluation ....... [CREATE TABLE (8.0 rows, 3.1 MiB processed) in 4.35s]
+17:44:45
+17:44:45  Finished running 3 table models, 10 view models in 0 hours 0 minutes and 17.59 seconds (17.59s).
+17:44:45
+17:44:45  Completed successfully
+17:44:45
+17:44:45  Done. PASS=13 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=13
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>python -c "from google.cloud import bigquery; c=bigquery.Client(project='onyx-data-challenge'); [print(dict(r)) for r in c.query('SELECT * FROM wealdmere_gold.mart_early_attrition')]"
+{'recruitment_source': 'Job Board', 'cohort_hires': 697, 'first_year_vol_leavers': 375, 'first_year_resignation_rate_pct': 53.8}
+{'recruitment_source': 'Recruitment Agency', 'cohort_hires': 330, 'first_year_vol_leavers': 167, 'first_year_resignation_rate_pct': 50.61}
+{'recruitment_source': 'Careers Website', 'cohort_hires': 353, 'first_year_vol_leavers': 142, 'first_year_resignation_rate_pct': 40.23}
+{'recruitment_source': 'Social Media', 'cohort_hires': 269, 'first_year_vol_leavers': 100, 'first_year_resignation_rate_pct': 37.17}
+{'recruitment_source': 'Employee Referral', 'cohort_hires': 271, 'first_year_vol_leavers': 56, 'first_year_resignation_rate_pct': 20.66}
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\marts\mart_absence_rates.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\marts\mart_gender_pay_gap.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>notepad models\marts\mart_engagement_enps.sql
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>dbt run
+17:46:52  Running with dbt=1.12.8
+17:47:02  Registered adapter: bigquery=1.12.5
+17:47:05  Found 16 models, 5 data tests, 9 sources, 564 macros
+17:47:05
+17:47:05  Concurrency: 4 threads (target='dev')
+17:47:05
+17:47:11  1 of 16 START sql view model wealdmere_gold.stg_dim_date ....................... [RUN]
+17:47:11  2 of 16 START sql view model wealdmere_gold.stg_dim_employee ................... [RUN]
+17:47:11  3 of 16 START sql view model wealdmere_gold.stg_dim_grade ...................... [RUN]
+17:47:11  4 of 16 START sql view model wealdmere_gold.stg_dim_job ........................ [RUN]
+17:47:14  3 of 16 OK created sql view model wealdmere_gold.stg_dim_grade ................. [CREATE VIEW (0 processed) in 2.60s]
+17:47:14  2 of 16 OK created sql view model wealdmere_gold.stg_dim_employee .............. [CREATE VIEW (0 processed) in 2.62s]
+17:47:14  4 of 16 OK created sql view model wealdmere_gold.stg_dim_job ................... [CREATE VIEW (0 processed) in 2.62s]
+17:47:14  1 of 16 OK created sql view model wealdmere_gold.stg_dim_date .................. [CREATE VIEW (0 processed) in 2.63s]
+17:47:14  5 of 16 START sql view model wealdmere_gold.stg_dim_location ................... [RUN]
+17:47:14  6 of 16 START sql view model wealdmere_gold.stg_fact_absence ................... [RUN]
+17:47:14  7 of 16 START sql view model wealdmere_gold.stg_fact_engagement_survey ......... [RUN]
+17:47:14  8 of 16 START sql view model wealdmere_gold.stg_fact_headcount_monthly ......... [RUN]
+17:47:16  8 of 16 OK created sql view model wealdmere_gold.stg_fact_headcount_monthly .... [CREATE VIEW (0 processed) in 2.18s]
+17:47:16  7 of 16 OK created sql view model wealdmere_gold.stg_fact_engagement_survey .... [CREATE VIEW (0 processed) in 2.20s]
+17:47:16  6 of 16 OK created sql view model wealdmere_gold.stg_fact_absence .............. [CREATE VIEW (0 processed) in 2.22s]
+17:47:16  5 of 16 OK created sql view model wealdmere_gold.stg_dim_location .............. [CREATE VIEW (0 processed) in 2.24s]
+17:47:16  9 of 16 START sql view model wealdmere_gold.stg_fact_recruitment ............... [RUN]
+17:47:16  10 of 16 START sql table model wealdmere_gold.mart_early_attrition ............. [RUN]
+17:47:16  11 of 16 START sql view model wealdmere_gold.int_headcount_enriched ............ [RUN]
+17:47:16  12 of 16 START sql table model wealdmere_gold.mart_engagement_enps ............. [RUN]
+17:47:19  9 of 16 OK created sql view model wealdmere_gold.stg_fact_recruitment .......... [CREATE VIEW (0 processed) in 2.16s]
+17:47:19  13 of 16 START sql table model wealdmere_gold.mart_recruitment_funnel .......... [RUN]
+17:47:19  11 of 16 OK created sql view model wealdmere_gold.int_headcount_enriched ....... [CREATE VIEW (0 processed) in 2.32s]
+17:47:19  14 of 16 START sql table model wealdmere_gold.mart_absence_rates ............... [RUN]
+17:47:20  12 of 16 OK created sql table model wealdmere_gold.mart_engagement_enps ........ [CREATE TABLE (191.0 rows, 296.4 KiB processed) in 3.87s]
+17:47:20  15 of 16 START sql table model wealdmere_gold.mart_gender_pay_gap .............. [RUN]
+17:47:20  10 of 16 OK created sql table model wealdmere_gold.mart_early_attrition ........ [CREATE TABLE (5.0 rows, 175.7 KiB processed) in 4.01s]
+17:47:20  16 of 16 START sql table model wealdmere_gold.mart_reset_evaluation ............ [RUN]
+17:47:24  14 of 16 OK created sql table model wealdmere_gold.mart_absence_rates .......... [CREATE TABLE (20.0 rows, 4.3 MiB processed) in 4.84s]
+17:47:24  13 of 16 OK created sql table model wealdmere_gold.mart_recruitment_funnel ..... [CREATE TABLE (29.0 rows, 180.6 KiB processed) in 5.04s]
+17:47:24  15 of 16 OK created sql table model wealdmere_gold.mart_gender_pay_gap ......... [CREATE TABLE (15.0 rows, 3.8 MiB processed) in 3.90s]
+17:47:25  16 of 16 OK created sql table model wealdmere_gold.mart_reset_evaluation ....... [CREATE TABLE (8.0 rows, 3.1 MiB processed) in 4.29s]
+17:47:25
+17:47:25  Finished running 6 table models, 10 view models in 0 hours 0 minutes and 19.67 seconds (19.67s).
+17:47:25
+17:47:25  Completed successfully
+17:47:25
+17:47:25  Done. PASS=16 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=16
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>dbt docs generate
+17:48:22  Running with dbt=1.12.8
+17:48:26  Registered adapter: bigquery=1.12.5
+17:48:28  Found 16 models, 5 data tests, 9 sources, 564 macros
+17:48:28
+17:48:28  Concurrency: 4 threads (target='dev')
+17:48:28
+17:48:34  Building catalog
+C:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\agate\type_tester.py:92: RuntimeWarning: "table_owner" does not match the name of any column in this table.
+  warnings.warn('"%s" does not match the name of any column in this table.' % name, RuntimeWarning)
+C:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\agate\type_tester.py:92: RuntimeWarning: "table_owner" does not match the name of any column in this table.
+  warnings.warn('"%s" does not match the name of any column in this table.' % name, RuntimeWarning)
+17:48:39  Catalog written to c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere\target\catalog.json
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>dbt docs serve
+17:49:35  Running with dbt=1.12.8
+Serving docs at 8080
+To access from your browser, navigate to: http://localhost:8080
+
+
+
+Press Ctrl+C to exit.
+127.0.0.1 - - [03/Dec/2026 23:19:40] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 23:19:41] "GET /manifest.json?cb=1796320181102 HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 23:19:41] "GET /catalog.json?cb=1796320181102 HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 23:19:41] code 404, message File not found
+127.0.0.1 - - [03/Dec/2026 23:19:41] "GET /%7B%7B%20getIcon(item.type,%20'on')%20%7D%7D HTTP/1.1" 404 -
+127.0.0.1 - - [03/Dec/2026 23:19:41] code 404, message File not found
+127.0.0.1 - - [03/Dec/2026 23:19:41] "GET /%7B%7B%20getIcon(item.type,%20'off')%20%7D%7D HTTP/1.1" 404 -
+127.0.0.1 - - [03/Dec/2026 23:19:44] code 404, message File not found
+127.0.0.1 - - [03/Dec/2026 23:19:44] "GET /$%7Brequire('./assets/favicons/favicon.ico')%7D HTTP/1.1" 404 -
+17:52:48  [ERROR]: Encountered an error:
+
+17:52:48  Traceback (most recent call last):
+  File "C:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\dbt\cli\requires.py", line 198, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\dbt\cli\requires.py", line 144, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\dbt\cli\requires.py", line 295, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\dbt\cli\requires.py", line 340, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\dbt\cli\requires.py", line 387, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\dbt\cli\main.py", line 323, in docs_serve
+    results = task.run()
+              ^^^^^^^^^^
+  File "C:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\.venv\Lib\site-packages\dbt\task\docs\serve.py", line 29, in run
+    httpd.serve_forever()
+  File "C:\Users\nikky\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\socketserver.py", line 233, in serve_forever
+    ready = selector.select(poll_interval)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikky\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\selectors.py", line 323, in select
+    r, w, _ = self._select(self._readers, self._writers, [], timeout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikky\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\selectors.py", line 314, in _select
+    r, w, x = select.select(r, w, w, timeout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics\dbt_wealdmere>cd..
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>mkdir airflow\dags
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>notepad airflow\dags\wealdmere_elt_dag.py
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>notepad run_pipeline.py
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>python run_pipeline.py
+
+============================================================
+▶ 1. Ingest Bronze
+============================================================
+[SKIP] dim_date.csv unchanged (idempotent).
+[SKIP] dim_employee.csv unchanged (idempotent).
+[SKIP] dim_grade.csv unchanged (idempotent).
+[SKIP] dim_job.csv unchanged (idempotent).
+[SKIP] dim_location.csv unchanged (idempotent).
+[SKIP] fact_absence.csv unchanged (idempotent).
+[SKIP] fact_engagement_survey.csv unchanged (idempotent).
+[SKIP] fact_headcount_monthly.csv unchanged (idempotent).
+[SKIP] fact_recruitment.csv unchanged (idempotent).
+
+Manifest saved: datalake\bronze\ingest_date=2026-12-03\_manifest.json
+✔ 1. Ingest Bronze finished in 0.45s
+
+============================================================
+▶ 2. Transform Silver (Parquet)
+============================================================
+Reading from latest Bronze partition: datalake\bronze\ingest_date=2026-12-03
+
+[SILVER] dim_date                  |  1,004 rows |    95.3 KB CSV ->   15.1 KB Parquet
+[SILVER] dim_employee              |  5,492 rows |   588.7 KB CSV ->   77.7 KB Parquet
+[SILVER] dim_grade                 |      8 rows |     0.8 KB CSV ->    4.8 KB Parquet
+[SILVER] dim_job                   |     57 rows |     2.6 KB CSV ->    3.2 KB Parquet
+[SILVER] dim_location              |     64 rows |     4.1 KB CSV ->    5.1 KB Parquet
+[SILVER] fact_absence              |  7,260 rows |   510.6 KB CSV ->  106.6 KB Parquet
+[SILVER] fact_engagement_survey    |  4,948 rows |   338.5 KB CSV ->   38.7 KB Parquet
+[SILVER] fact_headcount_monthly    | 94,223 rows |  8059.9 KB CSV -> 1513.0 KB Parquet
+[SILVER] fact_recruitment          |  2,921 rows |   207.2 KB CSV ->   59.7 KB Parquet
+✔ 2. Transform Silver (Parquet) finished in 1.45s
+
+============================================================
+▶ 3. Data Quality Gate
+============================================================
+[PASS] PK & non-empty: dim_date (1,004 rows, PK=date_id)
+[PASS] PK & non-empty: dim_location (64 rows, PK=location_id)
+[PASS] PK & non-empty: dim_grade (8 rows, PK=grade_id)
+[PASS] PK & non-empty: dim_job (57 rows, PK=job_id)
+[PASS] PK & non-empty: dim_employee (5,492 rows, PK=employee_id)
+[PASS] PK & non-empty: fact_headcount_monthly (94,223 rows, PK=snapshot_id)
+[PASS] PK & non-empty: fact_recruitment (2,921 rows, PK=requisition_id)
+[PASS] PK & non-empty: fact_absence (7,260 rows, PK=absence_id)
+[PASS] PK & non-empty: fact_engagement_survey (4,948 rows, PK=response_id)
+[PASS] FK: fact_headcount_monthly.employee_id -> dim_employee.employee_id
+[PASS] FK: fact_headcount_monthly.location_id -> dim_location.location_id
+[PASS] FK: fact_headcount_monthly.job_id -> dim_job.job_id
+[PASS] FK: fact_absence.employee_id -> dim_employee.employee_id
+[PASS] FK: fact_recruitment.location_id -> dim_location.location_id
+[PASS] FK: fact_engagement_survey.location_id -> dim_location.location_id
+[PASS] FK: dim_job.grade_id -> dim_grade.grade_id
+[PASS] Domain: enps_score in [0, 10]
+[PASS] Domain: reset_period values valid ['Post-Reset', 'Pre-Reset', 'Transition']
+
+ALL DATA QUALITY CHECKS PASSED!
+✔ 3. Data Quality Gate finished in 0.95s
+
+============================================================
+▶ 4. Load BigQuery Silver
+============================================================
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_date           |  1,004 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_employee       |  5,492 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_grade          |      8 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_job            |     57 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.dim_location       |     64 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.fact_absence       |  7,260 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.fact_engagement_survey |  4,948 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.fact_headcount_monthly | 94,223 rows
+[BQ OK] onyx-data-challenge.wealdmere_silver.fact_recruitment   |  2,921 rows
+✔ 4. Load BigQuery Silver finished in 79.17s
+
+============================================================
+▶ 5. dbt Run (Gold Marts)
+============================================================
+17:57:22  Running with dbt=1.12.8
+17:57:24  Registered adapter: bigquery=1.12.5
+17:57:27  Found 16 models, 5 data tests, 9 sources, 564 macros
+17:57:27
+17:57:27  Concurrency: 4 threads (target='dev')
+17:57:27
+17:57:31  1 of 16 START sql view model wealdmere_gold.stg_dim_date ....................... [RUN]
+17:57:31  2 of 16 START sql view model wealdmere_gold.stg_dim_employee ................... [RUN]
+17:57:31  3 of 16 START sql view model wealdmere_gold.stg_dim_grade ...................... [RUN]
+17:57:31  4 of 16 START sql view model wealdmere_gold.stg_dim_job ........................ [RUN]
+17:57:36  2 of 16 OK created sql view model wealdmere_gold.stg_dim_employee .............. [CREATE VIEW (0 processed) in 4.75s]
+17:57:36  3 of 16 OK created sql view model wealdmere_gold.stg_dim_grade ................. [CREATE VIEW (0 processed) in 4.74s]
+17:57:36  4 of 16 OK created sql view model wealdmere_gold.stg_dim_job ................... [CREATE VIEW (0 processed) in 4.75s]
+17:57:36  1 of 16 OK created sql view model wealdmere_gold.stg_dim_date .................. [CREATE VIEW (0 processed) in 4.75s]
+17:57:36  5 of 16 START sql view model wealdmere_gold.stg_dim_location ................... [RUN]
+17:57:36  6 of 16 START sql view model wealdmere_gold.stg_fact_absence ................... [RUN]
+17:57:36  7 of 16 START sql view model wealdmere_gold.stg_fact_engagement_survey ......... [RUN]
+17:57:36  8 of 16 START sql view model wealdmere_gold.stg_fact_headcount_monthly ......... [RUN]
+17:57:38  6 of 16 OK created sql view model wealdmere_gold.stg_fact_absence .............. [CREATE VIEW (0 processed) in 1.72s]
+17:57:38  7 of 16 OK created sql view model wealdmere_gold.stg_fact_engagement_survey .... [CREATE VIEW (0 processed) in 1.74s]
+17:57:38  9 of 16 START sql view model wealdmere_gold.stg_fact_recruitment ............... [RUN]
+17:57:38  10 of 16 START sql table model wealdmere_gold.mart_early_attrition ............. [RUN]
+17:57:38  5 of 16 OK created sql view model wealdmere_gold.stg_dim_location .............. [CREATE VIEW (0 processed) in 1.78s]
+17:57:38  11 of 16 START sql table model wealdmere_gold.mart_engagement_enps ............. [RUN]
+17:57:38  8 of 16 OK created sql view model wealdmere_gold.stg_fact_headcount_monthly .... [CREATE VIEW (0 processed) in 1.81s]
+17:57:38  12 of 16 START sql view model wealdmere_gold.int_headcount_enriched ............ [RUN]
+17:57:39  9 of 16 OK created sql view model wealdmere_gold.stg_fact_recruitment .......... [CREATE VIEW (0 processed) in 1.87s]
+17:57:39  13 of 16 START sql table model wealdmere_gold.mart_recruitment_funnel .......... [RUN]
+17:57:40  12 of 16 OK created sql view model wealdmere_gold.int_headcount_enriched ....... [CREATE VIEW (0 processed) in 2.16s]
+17:57:40  14 of 16 START sql table model wealdmere_gold.mart_absence_rates ............... [RUN]
+17:57:41  11 of 16 OK created sql table model wealdmere_gold.mart_engagement_enps ........ [CREATE TABLE (191.0 rows, 296.4 KiB processed) in 3.84s]
+17:57:41  15 of 16 START sql table model wealdmere_gold.mart_gender_pay_gap .............. [RUN]
+17:57:42  10 of 16 OK created sql table model wealdmere_gold.mart_early_attrition ........ [CREATE TABLE (5.0 rows, 175.7 KiB processed) in 4.39s]
+17:57:42  16 of 16 START sql table model wealdmere_gold.mart_reset_evaluation ............ [RUN]
+17:57:43  13 of 16 OK created sql table model wealdmere_gold.mart_recruitment_funnel ..... [CREATE TABLE (29.0 rows, 180.6 KiB processed) in 3.89s]
+17:57:44  14 of 16 OK created sql table model wealdmere_gold.mart_absence_rates .......... [CREATE TABLE (20.0 rows, 4.3 MiB processed) in 3.83s]
+17:57:45  15 of 16 OK created sql table model wealdmere_gold.mart_gender_pay_gap ......... [CREATE TABLE (15.0 rows, 3.8 MiB processed) in 3.79s]
+17:57:46  16 of 16 OK created sql table model wealdmere_gold.mart_reset_evaluation ....... [CREATE TABLE (8.0 rows, 3.1 MiB processed) in 3.79s]
+17:57:46
+17:57:46  Finished running 6 table models, 10 view models in 0 hours 0 minutes and 18.92 seconds (18.92s).
+17:57:46
+17:57:46  Completed successfully
+17:57:46
+17:57:46  Done. PASS=16 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=16
+✔ 5. dbt Run (Gold Marts) finished in 30.36s
+
+============================================================
+▶ 6. dbt Test
+============================================================
+17:57:51  Running with dbt=1.12.8
+17:57:53  Registered adapter: bigquery=1.12.5
+17:57:55  Found 16 models, 5 data tests, 9 sources, 564 macros
+17:57:55
+17:57:55  Concurrency: 4 threads (target='dev')
+17:57:55
+17:57:58  1 of 5 START test accepted_values_mart_reset_evaluation_reset_period__Pre_Reset__Post_Reset  [RUN]
+17:57:58  2 of 5 START test accepted_values_mart_reset_evaluation_site_type__Store__Distribution_Centre__Contact_Centre__Head_Office  [RUN]
+17:57:58  3 of 5 START test not_null_mart_reset_evaluation_annualised_vol_turnover_pct ... [RUN]
+17:57:58  4 of 5 START test not_null_mart_reset_evaluation_reset_period .................. [RUN]
+17:58:01  2 of 5 PASS accepted_values_mart_reset_evaluation_site_type__Store__Distribution_Centre__Contact_Centre__Head_Office  [PASS in 2.56s]
+17:58:01  3 of 5 PASS not_null_mart_reset_evaluation_annualised_vol_turnover_pct ......... [PASS in 2.57s]
+17:58:01  1 of 5 PASS accepted_values_mart_reset_evaluation_reset_period__Pre_Reset__Post_Reset  [PASS in 2.57s]
+17:58:01  5 of 5 START test not_null_mart_reset_evaluation_site_type ..................... [RUN]
+17:58:01  4 of 5 PASS not_null_mart_reset_evaluation_reset_period ........................ [PASS in 2.60s]
+17:58:03  5 of 5 PASS not_null_mart_reset_evaluation_site_type ........................... [PASS in 2.39s]
+17:58:03
+17:58:03  Finished running 5 data tests in 0 hours 0 minutes and 8.31 seconds (8.31s).
+17:58:03
+17:58:03  Completed successfully
+17:58:03
+17:58:03  Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=5
+✔ 6. dbt Test finished in 17.21s
+
+🚀 ENTIRE PIPELINE SUCCEEDED in 129.60s!
+
+(DataDNA-2026-12-Wealdmere-People-Analytics) c:\Users\nikky\Downloads\Onyx Data Challenge\DataDNA-2026-12-Wealdmere-People-Analytics>

@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: wealdmere_silver
+    database: onyx-data-challenge
+    schema: wealdmere_silver
+    tables:
+      - name: dim_date
+      - name: dim_location
+      - name: dim_grade
+      - name: dim_job
+      - name: dim_employee
+      - name: fact_headcount_monthly
+      - name: fact_recruitment
+      - name: fact_absence
+      - name: fact_engagement_survey
